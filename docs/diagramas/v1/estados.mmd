@@ -1,0 +1,18 @@
+stateDiagram-v2
+    [*] --> PLANEJADO: criar período
+    PLANEJADO --> ABERTO: publicar currículo não vazio
+    ABERTO --> ENCERRADO: secretaria ou fim do prazo
+    ENCERRADO --> [*]
+    note right of PLANEJADO
+        Permite adicionar e remover ofertas.
+    end note
+    note right of ABERTO
+        Matrícula depende também das datas.
+        Oferta em INSCRICOES_ABERTAS.
+        Ao atingir 60 alunos, bloqueia novas vagas.
+    end note
+    note right of ENCERRADO
+        Oferta com 3 ou mais: ATIVA.
+        Oferta com menos de 3: CANCELADA.
+        Não permite reabertura ou alteração de matrícula.
+    end note

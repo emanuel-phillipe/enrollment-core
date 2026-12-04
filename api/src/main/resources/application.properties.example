@@ -1,1 +1,11 @@
 spring.application.name=EnrollmentCoreAPI
+spring.mongodb.uri=${MONGODB_URI:mongodb://localhost:27017/enrollment_core?replicaSet=rs0}
+spring.mongodb.representation.uuid=standard
+app.cors-origins=${CORS_ORIGINS:http://localhost:3000}
+app.bootstrap-email=${APP_BOOTSTRAP_EMAIL:secretaria@universidade.local}
+app.bootstrap-password=${APP_BOOTSTRAP_PASSWORD:}
+app.seed-demo=${APP_SEED_DEMO:false}
+app.billing-url=${BILLING_URL:}
+app.billing-secret=${BILLING_SECRET:}
+server.port=${PORT:8080}
+server.error.include-message=never

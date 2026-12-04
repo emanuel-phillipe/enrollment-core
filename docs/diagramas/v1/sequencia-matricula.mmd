@@ -1,0 +1,29 @@
+sequenceDiagram
+    actor A as Aluno
+    participant UI as React
+    participant API as API / Segurança
+    participant S as MatriculaService
+    participant DB as MongoDB
+    participant J as RotinasService
+    participant C as Cobranças
+    A->>UI: Selecionar disciplinas e salvar
+    UI->>API: PUT matrícula + Bearer
+    API->>API: Autenticar, autorizar e validar DTO
+    API->>S: salvar(usuario, período, escolhas)
+    S->>DB: Iniciar transação e incrementar revisão do período
+    S->>DB: Ler período, aluno, ofertas e ocupação
+    alt Prazo, limites, curso ou vagas inválidos
+        S->>DB: Rollback
+        S-->>UI: 400 ou 409 sem notificação
+    else Seleção válida
+        S->>DB: Salvar seleção e inserir evento de cobrança
+        S->>DB: Commit atômico
+        S-->>UI: Matrícula salva
+        J->>DB: Reservar evento pendente com prazo de processamento
+        J->>C: POST seleção completa + eventoId + revisão
+        alt Resposta 2xx
+            J->>DB: Marcar ENVIADO
+        else Falha ou indisponibilidade
+            J->>DB: Manter PENDENTE e agendar reenvio
+        end
+    end

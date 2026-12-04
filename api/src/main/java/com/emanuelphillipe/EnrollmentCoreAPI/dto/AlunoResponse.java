@@ -5,18 +5,16 @@ import com.emanuelphillipe.EnrollmentCoreAPI.model.TipoUsuario;
 import com.emanuelphillipe.EnrollmentCoreAPI.model.UsuarioStatus;
 
 public record AlunoResponse(
-        String id,
-        String alunoId,
-        String cursoId,
-        String unico,
-        String nome,
-        String sobrenome,
-        String email,
-        String telefone,
-        String senha,
-        String cpf,
-        TipoUsuario tipo,
-        UsuarioStatus statusUsuario,
-        AlunoStatus statusAluno
-) {
-}
+  String id,
+  String alunoId,
+  String cursoId,
+  String unico,
+  String nome,
+  String sobrenome,
+  String email,
+  String telefone,
+  String cpf,
+  TipoUsuario tipo,
+  UsuarioStatus statusUsuario,
+  AlunoStatus statusAluno
+) {}

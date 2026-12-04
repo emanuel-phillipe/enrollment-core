@@ -1,0 +1,14 @@
+flowchart TB
+    UI[React + Vite + Tailwind] -->|HTTP JSON + Bearer| SEC[SecurityFilterChain]
+    SEC --> AUTH[AuthService]
+    SEC --> API[ApiController + DTOs validados]
+    API --> CAT[CatalogoService / AlunoService]
+    API --> MAT[MatriculaService]
+    CAT --> DATA[MongoTemplate / repositories]
+    MAT --> DATA
+    AUTH --> DATA
+    DATA --> DB[(MongoDB Atlas ou replica set)]
+    JOB[RotinasService / agendador] --> MAT
+    JOB --> DATA
+    JOB -->|POST + Idempotency-Key| BILL[Sistema externo de cobranças]
+    ERR[ApiExceptionHandler] -.-> API

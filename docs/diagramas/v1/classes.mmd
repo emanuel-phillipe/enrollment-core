@@ -1,0 +1,127 @@
+classDiagram
+    class Usuario {
+        String id
+        String unico
+        String cpf
+        TipoUsuario tipo
+        String nome
+        String sobrenome
+        UsuarioStatus status
+        String email
+        String password
+        String telefone
+    }
+    class Aluno {
+        String id
+        String usuarioId
+        String cursoId
+        AlunoStatus status
+    }
+    class Curso {
+        String id
+        String nome
+        Integer creditos
+        Turno turno
+        List~String~ idDisciplinas
+    }
+    class Disciplina {
+        String id
+        String nome
+    }
+    class Periodo {
+        String id
+        String nome
+        Instant inicio
+        Instant fim
+        Status status
+        long revisao
+    }
+    class Oferta {
+        String id
+        String periodoId
+        String cursoId
+        String disciplinaId
+        String professorId
+        int creditos
+        Status status
+    }
+    class Matricula {
+        String id
+        String alunoId
+        String periodoId
+        List~String~ obrigatorias
+        List~String~ alternativas
+        long revisao
+        Instant atualizadaEm
+    }
+    class Sessao {
+        String id
+        String usuarioId
+        Instant expiraEm
+    }
+    class EventoCobranca {
+        String id
+        String matriculaId
+        String alunoId
+        String periodoId
+        long revisao
+        List~String~ ofertas
+        Instant criadoEm
+        Status status
+        int tentativas
+        Instant proximaTentativa
+        String erro
+    }
+    class AuthService {
+        login(login, senha) LoginResult
+        authenticate(token) Usuario
+        logout(token) void
+    }
+    class AlunoService {
+        create(request) AlunoResponse
+        createUsuario(request) Usuario
+        createUnicoID(nome) String
+    }
+    class CatalogoService {
+        pessoa(request) Usuario
+        editarPessoa(id, request) Usuario
+        statusPessoa(id, atual) Usuario
+        curso(id, request) Curso
+        disciplina(id, request) Disciplina
+        periodo(request) Periodo
+        oferta(periodoId, request) Oferta
+        removerOferta(id) void
+    }
+    class MatriculaService {
+        salvar(usuario, periodoId, escolhas) Matricula
+        abrir(id) Periodo
+        encerrar(id) Periodo
+        inscritos(ofertaId) long
+        lock(periodoId) Periodo
+    }
+    class RotinasService {
+        encerrarExpirados() void
+        enviarCobrancas() void
+    }
+    Usuario "1" -- "0..1" Aluno : perfil acadêmico
+    Usuario "1" -- "0..*" Sessao : autenticação
+    Curso "1" -- "0..*" Aluno : pertence
+    Curso "0..*" -- "0..*" Disciplina : catálogo vinculado
+    Periodo "1" -- "0..*" Oferta : currículo
+    Curso "1" -- "0..*" Oferta
+    Disciplina "1" -- "0..*" Oferta
+    Usuario "1" -- "0..*" Oferta : professor responsável
+    Aluno "1" -- "0..*" Matricula
+    Periodo "1" -- "0..*" Matricula
+    Matricula "0..*" --> "0..4" Oferta : obrigatórias
+    Matricula "0..*" --> "0..2" Oferta : alternativas
+    Matricula "1" -- "0..*" EventoCobranca : revisões
+    AuthService --> Usuario
+    AuthService --> Sessao
+    CatalogoService --> AlunoService
+    CatalogoService --> MatriculaService
+    MatriculaService --> Periodo
+    MatriculaService --> Matricula
+    MatriculaService --> EventoCobranca
+    RotinasService --> MatriculaService
+    RotinasService --> EventoCobranca

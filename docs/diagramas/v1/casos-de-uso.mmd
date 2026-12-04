@@ -1,0 +1,18 @@
+flowchart LR
+    A[Aluno] --> U1([Autenticar e sair])
+    P[Professor] --> U1
+    S[Secretaria] --> U1
+    A --> U2([Consultar currículo e histórico])
+    A --> U3([Selecionar e cancelar matrículas])
+    P --> U4([Consultar alunos das próprias turmas])
+    S --> U5([Manter pessoas, cursos e disciplinas])
+    S --> U6([Planejar currículo e abrir período])
+    S --> U7([Encerrar período e avaliar turmas])
+    S --> U8([Acompanhar cobranças])
+    G[Agendador] --> U7
+    U3 --> U9([Registrar notificação de cobrança])
+    U7 --> U9
+    G --> U10([Entregar notificações pendentes])
+    U9 --> O[(Outbox)]
+    O --> U10
+    U10 --> C[Sistema de cobranças]
